@@ -1,0 +1,363 @@
+/**
+ * Epic v7 — Revenge Mobile Theme
+ * Converted from ClearVision desktop theme
+ * Original author: Gay Twink
+ *
+ * HOW TO INSTALL:
+ * 1. Place both manifest.json and custom.css in a folder named "epic_v7_revenge"
+ * 2. Host the folder (or use a local server / GitHub raw) and load via Revenge > Themes
+ * OR load custom.css directly via Revenge's "Load from URL" if supported.
+ *
+ * NOTE: Revenge does not support arbitrary background-image URLs the same way
+ * BetterDiscord/Vencord does. The background tinting approach below uses
+ * semi-transparent overlays on the app background to approximate the look.
+ * For full background image support, enable "Custom Background" in your
+ * Revenge plugins if available.
+ */
+
+/* =============================================
+   GOOGLE FONTS IMPORT
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Baskervville:wght@100;300;400;500;700&display=swap');
+
+/* =============================================
+   CORE COLOR TOKENS
+   Revenge reads these from :root and maps them
+   to its internal theming system.
+   ============================================= */
+:root {
+  /* --- Accent / Brand --- */
+  --brand-experiment:          #47CFE7;
+  --brand-experiment-100:      #e8fafd;
+  --brand-experiment-200:      #b8eef6;
+  --brand-experiment-300:      #88e3ef;
+  --brand-experiment-400:      #58d8e8;
+  --brand-experiment-500:      #47CFE7; /* main */
+  --brand-experiment-560:      #38c4dc;
+  --brand-experiment-600:      #29B1C9; /* hover */
+  --brand-experiment-630:      #1e9db4;
+  --brand-experiment-660:      #14899f;
+  --brand-experiment-700:      #0a758a;
+  --brand-experiment-800:      #036175;
+  --brand-experiment-900:      #014d60;
+
+  /* --- Interactive states --- */
+  --interactive-normal:        rgba(255, 255, 255, 0.7);
+  --interactive-hover:         rgba(255, 255, 255, 0.9);
+  --interactive-active:        #ffffff;
+  --interactive-muted:         rgba(255, 255, 255, 0.2);
+
+  /* --- Text --- */
+  --text-normal:               rgba(255, 255, 255, 0.85);
+  --text-muted:                rgba(255, 255, 255, 0.45);
+  --text-link:                 #47CFE7;
+  --header-primary:            #ffffff;
+  --header-secondary:          rgba(255, 255, 255, 0.6);
+
+  /* --- Status --- */
+  --status-positive-text:      #ffffff;
+  --status-positive-background:#10E584;
+  --status-warning-text:       #ffffff;
+  --status-warning-background: #faa61a;
+  --status-danger-text:        #ffffff;
+  --status-danger-background:  #982929;
+
+  /* --- Presence / Status dots --- */
+  --status-online:             #43b581;
+  --status-idle:               #faa61a;
+  --status-dnd:                #982929;
+  --status-streaming:          #593695;
+  --status-offline:            #808080;
+
+  /* --- Backgrounds --- */
+  --background-primary:        rgba(0,   0,   0,   0.55);
+  --background-secondary:      rgba(0,   0,   0,   0.45);
+  --background-secondary-alt:  rgba(0,   0,   0,   0.35);
+  --background-tertiary:       rgba(0,   0,   0,   0.65);
+  --background-accent:         rgba(71, 207, 231, 0.15);
+  --background-floating:       rgba(0,   0,   0,   0.75);
+  --background-modifier-hover: rgba(71, 207, 231, 0.08);
+  --background-modifier-active:rgba(71, 207, 231, 0.16);
+  --background-modifier-selected: rgba(71, 207, 231, 0.2);
+
+  /* --- Channels --- */
+  --channel-icon:              rgba(255, 255, 255, 0.3);
+  --channel-text-selected:     #ffffff;
+  --channel-text-unread:       #47CFE7;
+
+  /* --- Misc --- */
+  --focus-primary:             #47CFE7;
+  --mention-foreground:        #47CFE7;
+  --mention-background:        rgba(71, 207, 231, 0.1);
+  --scrollbar-thin-thumb:      rgba(71, 207, 231, 0.4);
+  --scrollbar-thin-track:      transparent;
+  --divider-color:             rgba(255, 255, 255, 0.08);
+  --elevation-low:             0 1px 0 rgba(0,0,0,0.2), 0 1.5px 0 rgba(0,0,0,0.05);
+  --elevation-medium:          0 4px 4px rgba(0,0,0,0.16);
+  --elevation-high:            0 8px 16px rgba(0,0,0,0.24);
+
+  /* --- Typography --- */
+  --font-primary:              "Baskervville", "gg sans", Helvetica, Arial, sans-serif;
+  --font-code:                 Consolas, "gg mono", "Liberation Mono", Menlo, Courier, monospace;
+  --font-headline:             "Baskervville", serif;
+  --font-display:              "Baskervville", serif;
+}
+
+/* =============================================
+   APP-WIDE BACKGROUND
+   Revenge doesn't expose background-image
+   through CSS variables the same way Vencord
+   does. We darken the native background and
+   let a pseudo-overlay carry the image.
+   ============================================= */
+
+/* Root app wrapper — make it position:relative
+   so our ::before pseudo-element stacks under content */
+[class*="appAsidePanelWrapper"],
+[class*="app-"],
+[class*="layers-"] {
+  position: relative;
+}
+
+/* Background image layer (appears behind all UI) */
+[class*="appAsidePanelWrapper"]::before,
+[class*="app-"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url('https://wallpapercave.com/wp/wp15344939.png');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  filter: saturate(1);
+  pointer-events: none;
+}
+
+/* =============================================
+   TYPOGRAPHY
+   ============================================= */
+* {
+  font-family: var(--font-primary) !important;
+}
+
+code, pre, [class*="codeContainer"] {
+  font-family: var(--font-code) !important;
+}
+
+/* =============================================
+   CHANNEL LIST
+   ============================================= */
+[class*="channel-"] {
+  color: var(--channel-icon);
+}
+
+[class*="channel-"][class*="unread"] {
+  color: var(--channel-text-unread) !important;
+  font-weight: 600;
+}
+
+[class*="channel-"][class*="selected"],
+[class*="channel-"][class*="modeSelected"] {
+  color: var(--channel-text-selected) !important;
+  background-color: var(--background-modifier-selected) !important;
+}
+
+/* =============================================
+   MENTIONS & BADGES
+   ============================================= */
+[class*="mentionsBadge"],
+[class*="numberBadge"],
+[class*="badge"] {
+  background-color: var(--brand-experiment-500) !important;
+  color: #000 !important;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+[class*="lookFilled"][class*="colorBrand"] {
+  background-color: var(--brand-experiment-500) !important;
+}
+
+[class*="lookFilled"][class*="colorBrand"]:hover {
+  background-color: var(--brand-experiment-600) !important;
+}
+
+[class*="lookFilled"][class*="colorRed"],
+[class*="lookFilled"][class*="colorDanger"] {
+  background-color: var(--status-danger-background) !important;
+}
+
+/* =============================================
+   LINKS
+   ============================================= */
+a {
+  color: var(--text-link) !important;
+}
+
+/* =============================================
+   INPUT FIELDS
+   ============================================= */
+[class*="channelTextArea"],
+[class*="textArea-"],
+[class*="input-"] {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(71, 207, 231, 0.2) !important;
+  color: var(--text-normal) !important;
+}
+
+[class*="channelTextArea"]:focus-within,
+[class*="textArea-"]:focus-within {
+  border-color: var(--brand-experiment-500) !important;
+}
+
+/* =============================================
+   MESSAGE AREA
+   ============================================= */
+[class*="messagesWrapper"],
+[class*="chatContent"] {
+  background-color: transparent !important;
+}
+
+[class*="message-"]:hover,
+[class*="messageListItem"]:hover {
+  background-color: var(--background-modifier-hover) !important;
+}
+
+[class*="mentioned"],
+[class*="message-"][class*="mentioned"] {
+  background-color: var(--mention-background) !important;
+  border-left: 2px solid var(--mention-foreground) !important;
+}
+
+/* =============================================
+   SERVER / GUILD LIST (sidebar icons)
+   ============================================= */
+[class*="wrapper-"][class*="pill"] {
+  background-color: var(--brand-experiment-500) !important;
+}
+
+[class*="listItem"] [class*="blobContainer"] {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Active server indicator */
+[class*="listItem"][class*="selected"] [class*="blobContainer"] {
+  border-radius: 30% !important;
+  background-color: var(--brand-experiment-500) !important;
+}
+
+/* =============================================
+   MODALS & POPOUTS
+   ============================================= */
+[class*="modal-"],
+[class*="root-"][class*="modal"] {
+  background-color: var(--background-floating) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+[class*="userPopout"],
+[class*="userProfile"] {
+  background-color: var(--background-floating) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+}
+
+/* =============================================
+   SCROLLBARS (where Revenge supports them)
+   ============================================= */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thin-thumb);
+  border-radius: 4px;
+}
+
+/* =============================================
+   BOTTOM NAV BAR (mobile specific)
+   ============================================= */
+[class*="bottomNav"],
+[class*="tabBar"] {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-top: 1px solid rgba(71, 207, 231, 0.15) !important;
+}
+
+[class*="tabBar"] [class*="selected"],
+[class*="tabBar"] [class*="active"] {
+  color: var(--brand-experiment-500) !important;
+}
+
+/* =============================================
+   HEADER / TOP BAR (mobile specific)
+   ============================================= */
+[class*="header-"],
+[class*="toolbar-"],
+[class*="titleBar"] {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(71, 207, 231, 0.15) !important;
+}
+
+/* =============================================
+   MEMBER LIST / SIDEBAR
+   ============================================= */
+[class*="membersWrap"],
+[class*="sidebar-"] {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+/* =============================================
+   CONTEXT MENUS
+   ============================================= */
+[class*="contextMenu"],
+[class*="menu-"] {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(71, 207, 231, 0.2) !important;
+}
+
+[class*="contextMenu"] [class*="item-"]:hover,
+[class*="menu-"] [class*="item-"]:hover {
+  background-color: var(--background-modifier-hover) !important;
+  color: var(--brand-experiment-500) !important;
+}
+
+/* =============================================
+   PRESENCE / STATUS INDICATORS
+   ============================================= */
+[class*="status-"][class*="online"] { background-color: var(--status-online) !important; }
+[class*="status-"][class*="idle"]   { background-color: var(--status-idle) !important; }
+[class*="status-"][class*="dnd"]    { background-color: var(--status-dnd) !important; }
+[class*="status-"][class*="streaming"] { background-color: var(--status-streaming) !important; }
+[class*="status-"][class*="offline"]   { background-color: var(--status-offline) !important; }
+
+/* =============================================
+   REACTIONS
+   ============================================= */
+[class*="reaction-"]:hover,
+[class*="reaction-"][class*="reacted"] {
+  background-color: rgba(71, 207, 231, 0.15) !important;
+  border-color: var(--brand-experiment-500) !important;
+}
+
+/* =============================================
+   SUCCESS / POSITIVE STATES
+   ============================================= */
+[class*="colorPositive"],
+[class*="colorGreen"] {
+  color: var(--status-positive-background) !important;
+}
